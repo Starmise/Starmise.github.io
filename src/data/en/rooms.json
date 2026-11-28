@@ -21,7 +21,7 @@
   },
   "workshop": {
     "name": "Workshop",
-    "description": "Modular Unity tools built for Attribute Overload."
+    "description": "16 modular Unity 6 tools built for Attribute Overload — editor tooling, AI, combat, gameplay, online services and optimization, ready to drop into any project. Each toolbox holds one."
   },
   "save-room": {
     "name": "Save Room",

@@ -57,7 +57,7 @@
   {
     "id": "workshop",
     "name": "Taller",
-    "description": "Herramientas modulares para Unity, hechas para Attribute Overload.",
+    "description": "16 herramientas modulares para Unity 6 hechas para Attribute Overload: editor, IA, combate, gameplay, servicios en línea y optimización, listas para reutilizarse en cualquier proyecto. Cada cofre guarda una.",
     "model": "models/rooms/workshop.glb",
     "fog": [7, 19],
     "ambient": 1.15,

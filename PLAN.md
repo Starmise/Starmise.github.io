@@ -125,9 +125,11 @@ Se implementará añadiendo un campo `room` a cada proyecto en `projects.json` y
   - [ ] **(TODO del usuario)** Cambiar las portadas provisionales (`art/img/Tools*.png`, iconos generados con
         `python scripts/make-tool-covers.py`) por capturas reales: copiar cada captura a `art/img/` con el mismo
         nombre y correr `npm run images`. Si es una sola captura para todas, basta con apuntar los `cover` a ella.
-  - [ ] **(TODO del usuario)** Revisar los textos de las 16 fichas (`src/data/projects.json` y `en/projects.json`):
-        se escribieron solo a partir del nombre de cada herramienta, con un `process` y un `role` genéricos.
-        No mencionar que fueron prácticas profesionales.
+  - [x] Textos de las 16 fichas reescritos a partir del código y los README del proyecto de Unity
+        (`UnityLibrary`, Unity 6000.0.29f1): título, gancho, descripción, **lo más destacado** (lista nueva),
+        proceso y rol, en español e inglés. Resumen de cada herramienta en el documento del proyecto de Claude
+        `claude/taller-herramientas-unity.md`. No mencionar que fueron prácticas profesionales.
+  - [ ] **(TODO del usuario)** Leer las fichas nuevas y ajustar el tono si hace falta (sobre todo el inglés).
 
 ### Fase 5 — Accesibilidad, móvil y rendimiento
 - [x] **Modo lista**: vista HTML accesible con todos los proyectos (misma app, mismos datos).
@@ -428,6 +430,14 @@ art/              Fuentes (FBX, .blend, PSD, plantillas UV) — no se publican
 - ~~¿Música propia o CC0?~~ Propia: compuesta en código y sintetizada en el navegador (Fase 6).
 
 ## 10. Registro de decisiones
+- **2026-11-28** — **Fichas del Taller reescritas** para que llamen la atención de estudios grandes, con datos
+  sacados del código real de cada herramienta (no del nombre). Campo nuevo opcional `highlights` (`string[]`) en
+  `projects.json`: sección "Lo más destacado" / "Highlights" en la ficha y en el modo lista, entre la descripción y
+  el proceso (`ui/documents.js`, `ui/listView.js`, clave `doc.highlights`). Títulos más descriptivos (p. ej.
+  "Combate Modular: Cuerpo a Cuerpo y a Distancia", "NPCs con IA Generativa (LLM)"); tags con "Unity 6". Las
+  cuentas con Firebase y Google se hicieron en dupla con JustRab (Iván) y su ficha lo dice; las otras 15 son de
+  Starmise (las dos partes del combate incluidas). El gancho ya no repite "Attribute Overload": va al final del
+  proceso y en la descripción de la sala, que ahora presenta las 16 herramientas.
 - **2026-10-25** — **Taller** (rama `Modular-tools`), a petición del usuario: una sala nueva con las 16
   herramientas modulares que hizo en Unity para Attribute Overload. Sin mencionar que fueron prácticas
   profesionales (lo pidió el usuario). Una ficha por herramienta (`room: "workshop"`), así que aparecen solas en
