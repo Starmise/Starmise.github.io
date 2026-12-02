@@ -318,7 +318,7 @@
     ],
     "process": "Pensado para no escribir un script de spawn a mano en cada nivel: un único componente que sirve en dos momentos del desarrollo, al montar escenas como pincel de decoración y al jugar como generador de encuentros. Los «botones» del Inspector son interruptores que ejecutan la acción y se reinician solos, y el borrado distingue entre editor y juego para no dejar basura en la escena. Hecho en Unity 6 con C# para Attribute Overload.",
     "role": "Diseño y programación completos: arquitectura, herramienta, escena de demostración y documentación.",
-    "gallery": [],
+    "gallery": ["img/ToolsSpawning2.webp"],
     "featured": false
   },
   {
@@ -338,7 +338,7 @@
     ],
     "process": "Lo desarrollamos en dupla con JustRab. El reto fue el inicio de sesión con Google: sin depender de plugins nativos, había que resolver a mano el intercambio OAuth y devolver al hilo principal de Unity los resultados que Firebase entrega en otros hilos. La parte de correo y contraseña se separó en capas (controlador, DAO, gestor) para poder cambiar de backend sin tocar la interfaz. Hecho en Unity 6 con C# para Attribute Overload.",
     "role": "En dupla con JustRab: diseñamos, programamos, depuramos y mejoramos el sistema juntos.",
-    "gallery": [],
+    "gallery": ["img/ToolsGoogleAccounts2.webp"],
     "featured": false
   },
   {
@@ -360,7 +360,7 @@
     ],
     "process": "Diseñé los dos sistemas con las mismas reglas: el controlador maneja estados, tiempos y entradas, pero no sabe nada de un arma concreta; todo lo específico vive en los datos o en una clase de comportamiento. El mayor cuidado estuvo en la sincronía entre animación y jugabilidad (transiciones de duración cero, ventanas de combo, eventos de golpe) y en documentar los errores típicos para quien lo integre después. Hecho en Unity 6 con C# para Attribute Overload.",
     "role": "Diseño y programación completos de ambos sistemas: arquitectura, herramienta, escenas de demostración y documentación.",
-    "gallery": [],
+    "gallery": ["img/ToolsCombat2.webp", "img/ToolsCombat3.webp"],
     "featured": false
   },
   {
@@ -481,7 +481,7 @@
     ],
     "process": "Primero documenté a fondo el sistema nativo para ver dónde se queda corto: solo sirve para geometría estática horneada. La herramienta propia cubre ese hueco con una prueba barata y escalable, pensada para muchos objetos a la vez: no revisa cada frame, se salta los casos sin cambios y ajusta su frecuencia según el equipo. Hecho en Unity 6 con C# para Attribute Overload.",
     "role": "Investigación, diseño y programación completos: herramienta, escena de demostración y documentación.",
-    "gallery": [],
+    "gallery": ["img/ToolsOcclusion2.webp"],
     "featured": false
   },
   {
@@ -501,7 +501,7 @@
     ],
     "process": "Diseñé una interfaz común para los tres tipos de asset (generar y clave de caché) y separé siempre generador, aplicador y guardado, de modo que un ruido o una onda nueva no tocan lo demás. Starmise Mix nació de buscar algo entre la suavidad del Perlin y las celdas del Worley: un factor de mezcla, un contraste y un degradado bastan para pasar de mármol a lava. Hecho en Unity 6 con C# para Attribute Overload.",
     "role": "Diseño y programación completos: arquitectura, herramienta, escena de demostración y documentación.",
-    "gallery": [],
+    "gallery": ["img/ToolsProcedural2.webp"],
     "featured": false
   },
   {
@@ -521,7 +521,7 @@
     ],
     "process": "El requisito central era crecer sin romper: que cualquiera pudiera sumar minijuegos sin entender ni modificar el núcleo. La reflexión resolvió el último punto de acoplamiento, que era saber qué clase instanciar para cada minijuego. Todo corre en una sola escena con paneles, y se puede llevar a varias. Hecho en Unity 6 con C# para Attribute Overload.",
     "role": "Diseño y programación completos: arquitectura, herramienta, escena de demostración y documentación.",
-    "gallery": [],
+    "gallery": ["img/ToolsRounds2.webp"],
     "featured": false
   },
   {
@@ -541,7 +541,7 @@
     ],
     "process": "Lo planteé para que el código de juego nunca supiera en qué plataforma corre: la lógica de progreso y guardado es común y solo cambia la última capa. Así todo se prueba en el editor con logros locales y la build de PC usa Steam sin tocar una línea. Hecho en Unity 6 con C# para Attribute Overload.",
     "role": "Diseño y programación completos: arquitectura, herramienta, escena de demostración y documentación.",
-    "gallery": [],
+    "gallery": ["img/ToolsAchievements2.webp"],
     "featured": false
   },
   {
@@ -601,7 +601,7 @@
     ],
     "process": "En lugar de un inventario que lo hace todo, construí un núcleo mínimo y moví cada regla a un módulo. Que un módulo pueda vetar una entrada (por peso, por ejemplo) sin que el núcleo sepa por qué es lo que permite combinar reglas libremente. Hecho en Unity 6 con C# para Attribute Overload.",
     "role": "Diseño y programación completos: arquitectura, herramienta, escena de demostración y documentación.",
-    "gallery": [],
+    "gallery": ["img/ToolsInventory2.webp"],
     "featured": false
   },
   {
@@ -621,7 +621,7 @@
     ],
     "process": "Al apagar la gravedad de Unity, todo lo que la daba por hecha (suelo, salto, dirección de movimiento) tuvo que recalcularse respecto a un vector de gravedad que cambia. Añadí coyote time, jump buffer y una caída más pesada para que el salto se sienta bien en cualquier orientación. Hecho en Unity 6 con C# para Attribute Overload.",
     "role": "Diseño y programación completos: arquitectura, herramienta, escena de demostración y documentación.",
-    "gallery": [],
+    "gallery": ["img/ToolsAntiGravity2.webp"],
     "featured": false
   }
 ]

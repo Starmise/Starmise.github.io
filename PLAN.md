@@ -122,9 +122,13 @@ Se implementará añadiendo un campo `room` a cada proyecto en `projects.json` y
 - [x] **Taller** (sala `workshop`, puerta en el muro S del Hall): 16 herramientas modulares de Unity hechas
       para Attribute Overload, una ficha por herramienta. Cada una es un cofre de herramientas con su portada en
       un tablero perforado; el color del cofre indica el grupo (ver §6.3b). Ambiente sonoro propio (`workshop`).
-  - [ ] **(TODO del usuario)** Cambiar las portadas provisionales (`art/img/Tools*.png`, iconos generados con
-        `python scripts/make-tool-covers.py`) por capturas reales: copiar cada captura a `art/img/` con el mismo
-        nombre y correr `npm run images`. Si es una sola captura para todas, basta con apuntar los `cover` a ella.
+  - [x] Portadas reales: capturas de las escenas de demo de Unity (1440×1080, 4:3; `UnityLibrary/PortfolioCaptures/`,
+        con su `CAPTURAS.md`) copiadas a `art/img/Tools*.png` + 10 capturas extra en la `gallery` de 9 fichas
+        (`Tools<Nombre>2/3`). `ToolsGoogleAccounts2` se recortó al panel de Google (el resto era negro).
+  - [x] `ToolsLLM.png` rehecha con una conversación real con Gemini (captura del usuario, 892×726, centrada en un
+        lienzo 4:3 de 1000×750 con el mismo gris de fondo).
+  - [ ] **(TODO del usuario)** El botón de la demo de cuentas dice «Sing Up» (errata en la escena de Unity, se ve en
+        `ToolsGoogleAccounts.png`): corregirlo a «Sign Up» y volver a capturar.
   - [x] Textos de las 16 fichas reescritos a partir del código y los README del proyecto de Unity
         (`UnityLibrary`, Unity 6000.0.29f1): título, gancho, descripción, **lo más destacado** (lista nueva),
         proceso y rol, en español e inglés. Resumen de cada herramienta en el documento del proyecto de Claude

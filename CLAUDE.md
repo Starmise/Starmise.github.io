@@ -61,7 +61,7 @@ equipos lentos, movimiento reducido, **audio original** (música continua "Noctu
 ambiente por sala, pasos según el suelo, puertas y menús; todo sintetizado, sin archivos) y meta tags /
 Open Graph / favicon. Es **bilingüe**: la primera visita pregunta el idioma (Español / English) y se
 recuerda; se cambia desde el título, Opciones o el modo lista, o con `?lang=en|es` en la URL.
-**Pendiente (TODO del usuario):** capturas reales de las fichas del Taller (los textos ya salen del código real; PLAN.md Fase 4);
+**Pendiente (TODO del usuario):** rehacer `ToolsGoogleAccounts` (captura del Taller) sin la errata «Sing Up» (PLAN.md Fase 4);
 textura final del personaje y
 exportar `player.glb` desde Blender con `Idle`/`Walk`/`Run` (PLAN.md §5) — el actual es **provisional**
 (solo `Walk`); imágenes finales de los proyectos e imágenes reales para `profile.gallery` (hoy
