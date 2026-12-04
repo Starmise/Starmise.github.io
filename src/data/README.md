@@ -7,11 +7,12 @@ lugar de tener textos escritos a mano en el código.
 El **español** (los JSON de esta carpeta) es la fuente única. La traducción al **inglés** vive en
 `en/` y solo trae los textos (ver [Traducción al inglés](#traducción-al-inglés)).
 
-- `projects.json` — los proyectos (copiado del portafolio original `About-Me-Website`).
+- `projects.json` — los proyectos (copiado del portafolio original `About-Me-Website`; los 16 del Taller,
+  `room: "workshop"`, se añadieron después y sus portadas provisionales salen de `scripts/make-tool-covers.py`).
 - `rooms.json` — salas del juego: `id`, `name`, `description`, `model` (GLB en `public/`,
   o `null` si la sala aún no está construida: el mapa la muestra como "Próximamente"), `fog`
   (`[cerca, lejos]` en metros) y `ambient` (intensidad de la luz ambiente, 0.75 por defecto).
-  Sonido de cada sala: `ambience` (`hall`, `gallery`, `studio`, `lab`, `arcade` o `save`; ver
+  Sonido de cada sala: `ambience` (`hall`, `gallery`, `studio`, `lab`, `arcade`, `workshop` o `save`; ver
   `src/audio/ambience.js`), `floor` para los pasos (`stone`, `wood`, `carpet`, `metal`), `reverb`
   (segundos de reverberación, según el tamaño) y `mood` opcional (`calm` = la música se calma,
   como en la Sala de guardado; por defecto `tense`).
@@ -35,6 +36,7 @@ Es un **array** de objetos:
 | `tagline`       | `string`   | No          | Frase corta de gancho. |
 | `tags`          | `string[]` | No          | Tecnologías/roles (chips, filtros). Puede ir vacío `[]`. |
 | `description`   | `string`   | Sí          | Descripción del proyecto. |
+| `highlights`    | `string[]` | No          | Puntos fuertes en lista (sección "Lo más destacado" de la ficha y del modo lista, entre la descripción y el proceso). |
 | `process`       | `string`   | Sí          | Contexto de desarrollo y aportación personal. |
 | `role`          | `string`   | No          | Resumen breve del rol, derivado de `process`. |
 | `gallery`       | `string[]` | No          | Imágenes adicionales (miniaturas en la ficha; clic = tamaño completo). Puede ir vacío `[]`. |
@@ -91,7 +93,7 @@ español. Las imágenes, enlaces, ids y números no se repiten:
 
 | Archivo            | Forma |
 |--------------------|-------|
-| `en/projects.json` | Objeto `{ "<id del proyecto>": { tagline, tags, description, process, role, externalLabel } }`. También acepta `title` si algún día cambia el nombre. |
+| `en/projects.json` | Objeto `{ "<id del proyecto>": { tagline, tags, description, highlights, process, role, externalLabel } }`. También acepta `title` si algún día cambia el nombre. |
 | `en/rooms.json`    | Objeto `{ "<id de la sala>": { name, description } }`. |
 | `en/profile.json`  | Mismo esqueleto que `profile.json`, solo con los textos. Las listas de textos (`about`, `skills`, `trivia.items`) se reemplazan completas; las de objetos (`whatIDo`, `contact`) se combinan **por posición**, así que basta `{ "label": "Email" }` en el mismo orden (o `{}` si no cambia). |
 

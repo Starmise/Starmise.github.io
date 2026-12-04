@@ -171,6 +171,7 @@ export const strings = {
   'doc.fileNo': 'Archivo Nº {n}',
   'doc.coverAlt': 'Portada de {title}',
   'doc.description': 'Descripción',
+  'doc.highlights': 'Lo más destacado',
   'doc.process': 'Proceso',
   'doc.role': 'Mi rol',
   'doc.viewProject': 'Ver proyecto',

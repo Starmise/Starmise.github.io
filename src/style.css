@@ -1593,6 +1593,9 @@ kbd {
 
 .lm-card__more p { margin: 0; }
 
+.lm-card__more ul.lm-card__highlights { margin: 0; padding-left: 1.2em; }
+.lm-card__highlights li + li { margin-top: 4px; }
+
 .lm-gallery {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));

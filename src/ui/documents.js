@@ -18,9 +18,10 @@ export function projectDocument(project, index) {
     imageAlt: t('doc.coverAlt', { title: project.title }),
     sections: [
       { heading: t('doc.description'), paragraphs: [project.description] },
+      { heading: t('doc.highlights'), items: project.highlights ?? [] },
       { heading: t('doc.process'), paragraphs: [project.process] },
       { heading: t('doc.role'), paragraphs: [project.role] },
-    ].filter((s) => s.paragraphs.every(Boolean)),
+    ].filter((s) => (s.paragraphs ? s.paragraphs.every(Boolean) : s.items.length)),
     gallery: project.gallery ?? [],
     tags: project.tags ?? [],
     links: project.externalLink ? [{ label: project.externalLabel || t('doc.viewProject'), href: project.externalLink }] : [],

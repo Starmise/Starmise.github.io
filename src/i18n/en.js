@@ -176,6 +176,7 @@ export const strings = {
   'doc.fileNo': 'File No. {n}',
   'doc.coverAlt': 'Cover of {title}',
   'doc.description': 'Description',
+  'doc.highlights': 'Highlights',
   'doc.process': 'Process',
   'doc.role': 'My role',
   'doc.viewProject': 'View project',

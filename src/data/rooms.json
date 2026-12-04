@@ -55,6 +55,17 @@
     "reverb": 0.9
   },
   {
+    "id": "workshop",
+    "name": "Taller",
+    "description": "16 herramientas modulares para Unity 6 hechas para Attribute Overload: editor, IA, combate, gameplay, servicios en línea y optimización, listas para reutilizarse en cualquier proyecto. Cada cofre guarda una.",
+    "model": "models/rooms/workshop.glb",
+    "fog": [7, 19],
+    "ambient": 1.15,
+    "ambience": "workshop",
+    "floor": "stone",
+    "reverb": 1.3
+  },
+  {
     "id": "save-room",
     "name": "Sala de guardado",
     "description": "Contacto y curiosidades.",

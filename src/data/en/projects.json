@@ -160,5 +160,248 @@
     "process": "Memeception was our project for the Global Game Jam 2024, with the theme \"Make me laugh\", so, as usual for a game jam, it was developed in just one weekend. I handled the player's basic movement, the grappling hook system used throughout the level, the wall-running ability and the handling of masks/layers for different objects.",
     "role": "Player movement, grappling hook system, wall-running and mask/layer handling.",
     "externalLabel": "Learn more and play the game!"
+  },
+  "spawning-tool": {
+    "title": "Configurable Spawner (Editor Tool)",
+    "tagline": "Populate a level in seconds — in the editor or at runtime, with nothing overlapping.",
+    "tags": ["Unity 6", "C#", "Editor Tool", "Level Design"],
+    "description": "A single component that fills an area with randomly chosen prefabs, with per-axis rotation and scale variation, and works the same in edit mode as in play mode. A designer uses it to scatter foliage, rocks or props with one click in the Inspector; at runtime, the same component spawns enemy waves or pickups on a timer or when a trigger is crossed.",
+    "highlights": [
+      "Works in edit and play mode (ExecuteInEditMode): spawn and clear from the Inspector, with editor-safe deletion.",
+      "No overlaps: every position is checked with OverlapSphere and retried before being discarded.",
+      "Controlled variation: random rotation per axis and independent min/max scale on X, Y and Z.",
+      "Four ways to trigger a spawn: on start, on a timer, when an object with a given tag enters, or by hand — with an instance cap and optional auto-destroy.",
+      "The spawn area is drawn in the scene with Gizmos and resizes its own collider."
+    ],
+    "process": "Built so nobody has to hand-write a spawn script for every level: one component that serves two stages of development — a set-dressing brush while building scenes, and an encounter generator while playing. The Inspector \"buttons\" are toggles that run their action and reset themselves, and clearing distinguishes between editor and play mode so nothing is left behind in the scene. Built in Unity 6 with C# for Attribute Overload.",
+    "role": "End-to-end design and programming: architecture, tool, demo scene and documentation."
+  },
+  "google-accounts": {
+    "title": "User Accounts with Firebase & Google",
+    "tagline": "Real sign-up and sign-in on Firebase — email or Google — with no native plugins.",
+    "tags": ["Unity 6", "C#", "Firebase", "OAuth 2.0", "Authentication"],
+    "description": "A complete account system on Firebase Authentication. With email and password it covers sign-up, sign-in, account deletion and error feedback; for Google it implements the OAuth 2.0 flow by hand: it opens the system browser, captures the response on a local server and signs in to Firebase with the token. Afterwards, the game knows the player's name, email and profile picture.",
+    "highlights": [
+      "Hand-rolled OAuth 2.0: an HttpListener on localhost captures the authorization code and exchanges it for an id_token, with no native Google SDK.",
+      "Layered architecture for email/password: UI → DAO → Firebase manager → typed response. The UI knows nothing about Firebase.",
+      "Firebase's async callbacks are marshalled back to Unity's main thread by a custom dispatcher, so the UI updates safely.",
+      "Profile picture downloaded and turned into a Sprite, with a fallback if the download fails.",
+      "Tested on Windows and Android."
+    ],
+    "process": "We built it as a duo with JustRab. The challenge was Google sign-in: without relying on native plugins, we had to handle the OAuth exchange by hand and bring the results Firebase delivers on other threads back to Unity's main thread. The email/password side was split into layers (controller, DAO, manager) so the backend can change without touching the UI. Built in Unity 6 with C# for Attribute Overload.",
+    "role": "A duo with JustRab: we designed, programmed, debugged and improved the system together."
+  },
+  "modular-combat": {
+    "title": "Modular Combat: Melee & Ranged",
+    "tagline": "Weapons, attacks and combos authored as data — no code changes required.",
+    "tags": ["Unity 6", "C#", "Combat", "ScriptableObjects", "Animator"],
+    "description": "Two sibling combat systems designed to live on the same character. Melee chains light and heavy attacks into combos with timing windows; ranged aims from the camera and fires physics-driven projectiles. In both, every weapon and attack is a ScriptableObject and animations are swapped on a single Animator, so a designer creates a new weapon straight from the Create menu.",
+    "highlights": [
+      "Data-driven: damage, range, duration, sound, VFX and combo chains live in ScriptableObjects.",
+      "One Animator for every weapon: each applies its own AnimatorOverrideController when equipped.",
+      "Hit windows driven by a StateMachineBehaviour; Animation Events can be injected automatically at runtime.",
+      "Ranged attacks as strategies (IAttackBehaviour): projectile implemented, with the groundwork for hitscan, spread or charged shots without touching the controller.",
+      "Shooting state machine (Movement → Aim → Shoot → Recovery) with camera raycast aiming.",
+      "Projectiles with speed, lifetime and optional gravity; damage goes through an IDamageable interface.",
+      "World weapon pickups and tag-based damage filtering."
+    ],
+    "process": "I designed both systems around the same rules: the controller handles states, timing and input, but knows nothing about any specific weapon; everything specific lives in data or in a behaviour class. Most of the care went into keeping animation and gameplay in sync (zero-duration transitions, combo windows, hit events) and into documenting the usual pitfalls for whoever integrates it next. Built in Unity 6 with C# for Attribute Overload.",
+    "role": "End-to-end design and programming of both systems: architecture, tool, demo scenes and documentation."
+  },
+  "npc-perception": {
+    "title": "NPC Perception: Sight, Hearing & Proximity",
+    "tagline": "Enemies that see you, hear you and sense you nearby — with senses that plug in like parts.",
+    "tags": ["Unity 6", "C#", "AI", "NavMesh", "Stealth"],
+    "description": "A perception system for enemies and NPCs, built with stealth and survival horror in mind. Each sense is a standalone component you add to or remove from the NPC; the base controller decides what to do with what it perceives: chase, go investigate a noise, lose the trail and return to its routine.",
+    "highlights": [
+      "Sight with a view cone and raycast line of sight: walls actually block it.",
+      "Hearing through a global sound emitter (position and radius) that NPCs register with: a footstep or a thrown object sends them to investigate the source.",
+      "Radius-based proximity, for that something-is-right-behind-me feeling.",
+      "Behaviour on top of NavMeshAgent and Animator: detect, chase, investigate and lose the player.",
+      "UnityEvents (OnPlayerDetected, OnPlayerLost, OnSoundHeard) to hook up music, UI or dialogue without code.",
+      "Gizmos for cones and radii to tune each sense in the scene, plus an alert icon over the NPC's head."
+    ],
+    "process": "I separated perception (what the NPC notices) from decision (what it does about it), so adding a new sense never means touching the controller. Hearing uses an observer pattern: NPCs register themselves and any game system can emit a sound with a position and a range. Built in Unity 6 with C# for Attribute Overload.",
+    "role": "End-to-end design and programming: architecture, tool, demo scene and documentation."
+  },
+  "quest-system": {
+    "title": "Quest & Objective System",
+    "tagline": "Chained missions, concurrent objectives and a UI that updates itself.",
+    "tags": ["Unity 6", "C#", "Gameplay", "ScriptableObjects", "UI"],
+    "description": "A mission system inspired by how clearly Remedy's games (Control, Quantum Break) present their objectives. It supports several active missions at once, different objective types and chains where finishing one mission unlocks the next. Missions are authored as assets in the editor and the UI reacts to every bit of progress.",
+    "highlights": [
+      "Missions as ScriptableObjects: title, description, objectives, reward and prerequisites are edited without code.",
+      "Six objective types: collect, reach a location, eliminate, talk, interact and custom — count-based or flag-based.",
+      "Mission chaining through required and unlocked IDs, with XP and item rewards.",
+      "A MissionManager that persists across scenes, with mission-started, objective-updated and mission-completed events.",
+      "UI to pick missions and track their objectives in real time."
+    ],
+    "process": "The goal was a system you could drop into an existing project: a single manager that survives scene loads, data kept out of code, and events so UI and gameplay can listen without coupling. A new objective type is just a script that reports to the manager with the mission and objective IDs. Built in Unity 6 with C# for Attribute Overload.",
+    "role": "End-to-end design and programming: architecture, tool, demo scene and documentation."
+  },
+  "waypoint-pathfinding": {
+    "title": "Pathfinding with a Waypoint Editor",
+    "tagline": "Patrol routes drawn from a custom editor window — Undo included.",
+    "tags": ["Unity 6", "C#", "Editor Tool", "AI", "NavMesh"],
+    "description": "An editor tool for designing routes without writing code: a custom window creates, connects and configures waypoints in the scene, and a NavMesh agent walks them. Every segment has its own speed and wait time, and every waypoint can fire events on arrival. Useful for patrols, camera paths or puzzle sequences.",
+    "highlights": [
+      "Custom EditorWindow (Tools → Waypoint Editor): create waypoints in the Scene view, connect them, and delete or reset connections.",
+      "Every operation is registered with Unity's Undo, just like a native tool.",
+      "Speed and wait time per connection, and multiple outgoing paths per waypoint.",
+      "Sequential or random traversal, looping or one-shot, on a NavMeshAgent.",
+      "A UnityEvent on arrival at each point (animation, dialogue, cutscene) and Gizmos for the whole route network."
+    ],
+    "process": "I designed it for whoever builds the levels: everything happens in an editor window and the route network is visible in the scene. Registering every change with Unity's Undo was key to making it feel like a native tool rather than a test script. Built in Unity 6 with C# for Attribute Overload.",
+    "role": "End-to-end design and programming: architecture, tool, demo scene and documentation."
+  },
+  "runtime-level-editor": {
+    "title": "Runtime Level Editor",
+    "tagline": "A level editor inside the game: place, move, rotate, delete and save to JSON.",
+    "tags": ["Unity 6", "C#", "Tools", "JSON Serialization", "UI"],
+    "description": "A tool that brings level editing into the shipped build — the foundation for a creative mode or a community editor. Pick a prefab from a menu, place it on a grid, adjust it, and the whole level is saved to JSON and rebuilt on load, no Unity Editor required.",
+    "highlights": [
+      "Each tool (place, move, rotate, delete) is its own class: adding scale, paint or group leaves the others untouched.",
+      "Grid snapping and 90° rotation steps; move with a click or the arrow keys.",
+      "Every placed object gets a unique ID and is highlighted when selected.",
+      "Save and load to JSON in the device's persistent storage, rebuilding each prefab with its position and rotation.",
+      "Works in builds: no dependency on any editor API."
+    ],
+    "process": "I split input, actions and serialization into independent pieces: the manager knows which tool is active, each action knows what to do to an object, and saving only deals with plain data (prefab, position, rotation). That keeps the save format independent of the scene and lets the editor grow without a rewrite. Built in Unity 6 with C# for Attribute Overload.",
+    "role": "End-to-end design and programming: architecture, tool, demo scene and documentation."
+  },
+  "llm-ai": {
+    "title": "Generative AI NPCs (LLM)",
+    "tagline": "NPCs that talk through AI — and know what's happening in your game.",
+    "tags": ["Unity 6", "C#", "Generative AI", "Gemini", "DeepSeek", "REST"],
+    "description": "Free-form NPC dialogue powered by language models: Google Gemini 2.0 Flash and DeepSeek, each with its own demo scene. The NPC remembers the conversation and receives the game state as context, so it can notice you're hurt, mention the rain or talk about your current mission without anyone having written that line.",
+    "highlights": [
+      "Two providers integrated over REST with UnityWebRequest: Gemini and DeepSeek.",
+      "Conversation memory: the full history travels with every request.",
+      "Context modules: any system (health, weather, quests, inventory) inherits from a base class and publishes a line that gets injected into the prompt.",
+      "NPC personality set from the Inspector through a system prompt.",
+      "Asynchronous requests with coroutines: the game never freezes while the model replies."
+    ],
+    "process": "The question was how to let an LLM know what's happening in the game without coupling it to every system. The answer was context modules: small pieces each system updates on its own, gathered by a manager before every request. Building it against two providers made it clear which parts are API-specific and which are shared. Built in Unity 6 with C# for Attribute Overload.",
+    "role": "End-to-end design and programming: architecture, tool, demo scenes and documentation."
+  },
+  "occlusion-culling": {
+    "title": "Dynamic Occlusion Culling",
+    "tagline": "Stop drawing what the camera can't see — moving objects included.",
+    "tags": ["Unity 6", "C#", "Optimization", "Rendering"],
+    "description": "A hands-on study of Unity's baked occlusion culling, plus a custom tool for what that system doesn't cover: characters, moving props and geometry generated at runtime. The tool decides in real time whether an object is hidden and turns off its renderer, with a CPU cost that adapts to the player's hardware.",
+    "highlights": [
+      "Visibility through a camera-to-object raycast, filtered by an occluder LayerMask.",
+      "Checks run on an interval, not every frame, and skip the raycast if neither the camera nor the object moved.",
+      "Automatic interval based on hardware, reading RAM and VRAM: 0.05 s on high-end, 0.2 s on mid-range and 0.35 s on low-end machines.",
+      "A guide to the native system: occluders and occludees, areas, portals and bake settings.",
+      "A decision table: when to use baking, Unity's dynamic occlusion or the custom tool."
+    ],
+    "process": "I first documented the native system thoroughly to see where it falls short: it only works for static, baked geometry. The custom tool fills that gap with a cheap, scalable check meant for many objects at once: it doesn't run every frame, skips unchanged cases and tunes its frequency to the hardware. Built in Unity 6 with C# for Attribute Overload.",
+    "role": "End-to-end research, design and programming: tool, demo scene and documentation."
+  },
+  "procedural-asset-generator": {
+    "title": "Procedural Asset Generator",
+    "tagline": "Textures, terrain and sound generated at runtime from noise — and exportable to disk.",
+    "tags": ["Unity 6", "C#", "Procedural", "Noise", "Audio"],
+    "description": "A suite for creating assets while the game runs: noise textures, terrain meshes and synthesized audio clips, with instant preview and the option to save them as files. It includes \"Starmise Mix\", a custom noise that blends Perlin and Worley to get marble, lava, nebulae or alien surfaces by moving a single slider.",
+    "highlights": [
+      "Textures: fractal Perlin with octaves, Worley/Voronoi with a 3×3 cell neighbourhood, and Starmise Mix (blend, contrast and Gradient colouring).",
+      "Terrain: heightmap mesh with width, length, resolution, height, scale and seed.",
+      "Synthesized audio: white noise, sine wave and 8-bit-style square wave.",
+      "Export to PNG, meshes and WAV; the WAV file is written byte by byte, RIFF header included.",
+      "Shared interfaces for textures, meshes and audio, with cache keys derived from the parameters."
+    ],
+    "process": "I designed one interface for all three asset types (generate plus a cache key) and always kept generator, applier and saver apart, so a new noise or waveform never touches the rest. Starmise Mix came from wanting something between Perlin's smoothness and Worley's cells: a blend factor, a contrast value and a gradient are enough to go from marble to lava. Built in Unity 6 with C# for Attribute Overload.",
+    "role": "End-to-end design and programming: architecture, tool, demo scene and documentation."
+  },
+  "fair-round-system": {
+    "title": "Round System for Fair Games",
+    "tagline": "A round-based party-game framework where adding a minigame never touches the state machine.",
+    "tags": ["Unity 6", "C#", "State Machine", "Reflection"],
+    "description": "A framework for fair-style or party games: several rounds, each with a minigame that goes through preparation, countdown, gameplay, results and loading. The number of rounds and their order, fixed or random, are chosen from the menu, and each minigame brings its own music, timing and UI.",
+    "highlights": [
+      "Extensible state machine: Preparation → Start → Gameplay → End → Loading, every state inheriting from a common base.",
+      "Minigames as ScriptableObjects with durations, music and the name of their gameplay class.",
+      "Reflection (Type.GetType + Activator) creates each minigame's state: a new minigame is one asset and one class — no enums, no FSM edits.",
+      "A generic countdown any state can opt out of, plus a special one for the start.",
+      "Global UI kept separate from each minigame's UI; demo with two clicker minigames."
+    ],
+    "process": "The core requirement was growing without breaking: anyone should be able to add minigames without understanding or modifying the core. Reflection removed the last point of coupling, which was knowing which class to instantiate for each minigame. Everything runs in a single scene with panels, and it can be split across scenes. Built in Unity 6 with C# for Attribute Overload.",
+    "role": "End-to-end design and programming: architecture, tool, demo scene and documentation."
+  },
+  "achievements-system": {
+    "title": "Achievements & Medals (Steam and Local)",
+    "tagline": "One achievement codebase that saves locally or unlocks on Steam, depending on the build.",
+    "tags": ["Unity 6", "C#", "Steamworks", "Platform Abstraction"],
+    "description": "An achievement system with a platform layer: the game only says \"add progress to this achievement\" and the system decides whether to save it to a local JSON file or report it to Steam through Steamworks.NET. It supports instant and incremental achievements and notifies the UI when one unlocks.",
+    "highlights": [
+      "IAchievementPlatform abstraction with a local layer and a Steam layer, selected through conditional compilation.",
+      "Achievements defined in ScriptableObjects with a target progress: \"defeat 100 enemies\" is one line of code.",
+      "JSON persistence in the device's storage.",
+      "An achievement-unlocked event and a pop-up notification in the UI.",
+      "IDs aligned with Steamworks, so local testing moves to Steam unchanged."
+    ],
+    "process": "I set it up so gameplay code never knows which platform it's running on: progress and saving logic are shared and only the last layer changes. Everything is tested in the editor with local achievements, and the PC build uses Steam without touching a line. Built in Unity 6 with C# for Attribute Overload.",
+    "role": "End-to-end design and programming: architecture, tool, demo scene and documentation."
+  },
+  "event-driven-ui": {
+    "title": "Event-Driven Dynamic UI",
+    "tagline": "UI that reacts to events instead of polling the game state every frame.",
+    "tags": ["Unity 6", "C#", "UI", "Event Bus"],
+    "description": "A generic event bus that decouples game logic from the UI: the game publishes what happens (health, coins, experience, notifications) and each UI element listens only to what it cares about. The demo is an endless runner that fires events nonstop to put it under pressure.",
+    "highlights": [
+      "Static, type-safe EventBus: Subscribe<T>, Unsubscribe<T> and Publish<T>.",
+      "A generic UI base class that subscribes and unsubscribes itself with the object's lifecycle.",
+      "Ready-made examples: health bar, coin and XP counter with passive experience, and timed notifications.",
+      "Endless-runner demo with track chunks spawned and destroyed on the fly.",
+      "Zero polling: the UI only does work when something changes."
+    ],
+    "process": "The underlying problem was coupling: bars and counters querying the player every frame. With a typed bus, publishers and listeners never need to know about each other, and the base class removes the most common bug in these systems — forgetting to unsubscribe. The runner was built to stress the system with constant events. Built in Unity 6 with C# for Attribute Overload.",
+    "role": "End-to-end design and programming: architecture, tool, demo scene and documentation."
+  },
+  "crafting-system": {
+    "title": "Crafting System",
+    "tagline": "Recipes as data, and crafting that plugs into any inventory through three delegates.",
+    "tags": ["Unity 6", "C#", "Gameplay", "ScriptableObjects"],
+    "description": "A recipe-based crafting system that doesn't depend on any specific inventory: it plugs into the Workshop's Modular Inventory, or any other, with just three functions. Recipes are created as assets and the UI builds itself with the result, the ingredients and a craft button.",
+    "highlights": [
+      "Recipes as ScriptableObjects: result, amount and ingredients.",
+      "Dependency inversion through delegates (how many do I have, remove, add): zero references to a concrete inventory.",
+      "UI generated dynamically from the recipe list.",
+      "A test inventory with events to validate it in isolation.",
+      "Direct integration with the Modular Inventory."
+    ],
+    "process": "I made it independent from the inventory on purpose, so each system can be used on its own. Crafting asks for three capabilities instead of a concrete type, so hooking it up to a new inventory takes three lines. Built in Unity 6 with C# for Attribute Overload.",
+    "role": "End-to-end design and programming: architecture, tool, demo scene and documentation."
+  },
+  "modular-inventory": {
+    "title": "Modular Inventory",
+    "tagline": "An inventory core you plug stacking, weight and equipment into.",
+    "tags": ["Unity 6", "C#", "Gameplay", "Modular Architecture", "UI"],
+    "description": "An inventory whose behaviour comes from independent modules that can be switched on or removed without breaking anything else: the same core works for an RPG with gear and weight, a survival game with a carry limit or an adventure with a simple backpack.",
+    "highlights": [
+      "A module interface with init, item-added and item-removed hooks, plus veto power: any module can stop an item from going in.",
+      "Included modules: stacking with per-item stack sizes, weight with a carry limit, equipment with typed slots, and a base for crafting.",
+      "Items defined as ScriptableObjects.",
+      "Event-driven UI: slots, equipment and a weight indicator.",
+      "Test scene with buttons to add and remove every item."
+    ],
+    "process": "Instead of one inventory that does everything, I built a minimal core and moved every rule into a module. Letting a module veto an addition (because of weight, for example) without the core knowing why is what makes rules freely combinable. Built in Unity 6 with C# for Attribute Overload.",
+    "role": "End-to-end design and programming: architecture, tool, demo scene and documentation."
+  },
+  "anti-gravity": {
+    "title": "Anti-Gravity 3D Character",
+    "tagline": "Zero, inverted, directional or spherical gravity by zone — with controls that hold up.",
+    "tags": ["Unity 6", "C#", "Physics", "Character Controller"],
+    "description": "Custom gravity for a Rigidbody character: the world has a global gravity and zones that change it. The character smoothly reorients to its new \"down\" and keeps walking and jumping naturally, even when gravity pulls toward the centre of a sphere.",
+    "highlights": [
+      "Four zone modes: zero-G, directional, inverted and spherical (toward a centre).",
+      "Priorities for overlapping zones, resolved by a zone tracker.",
+      "A gravity motor using AddForce in acceleration mode, with smooth reorientation of the character's \"up\".",
+      "Movement on the plane perpendicular to gravity, relative to the camera.",
+      "Computed jump (v = √(2·g·h)), SphereCast ground check, 0.12 s coyote time and jump buffer, and a heavier fall."
+    ],
+    "process": "Once Unity's gravity is switched off, everything that took it for granted (ground, jumping, movement direction) had to be recomputed against a gravity vector that keeps changing. I added coyote time, a jump buffer and a heavier fall so jumping feels right in any orientation. Built in Unity 6 with C# for Attribute Overload.",
+    "role": "End-to-end design and programming: architecture, tool, demo scene and documentation."
   }
 }
